@@ -24,7 +24,7 @@ export interface TrainingScheduleEntry {
   readonly start: string;
   readonly end?: string;
   /** Reference times are from older supplied schedules and need confirmation. */
-  readonly validity: 'reference' | 'effective-from';
+  readonly validity: 'reference' | 'confirmed' | 'effective-from';
   readonly effectiveFrom?: string;
 }
 

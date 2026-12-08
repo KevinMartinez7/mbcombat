@@ -11,7 +11,7 @@
     <div class="hero-content page-container">
       <p class="eyebrow"><span></span> MIGUEL BADONE COMBAT TEAM <b>·</b> PARAGUAY 491</p>
       <h1 id="home-title">ARTES MARCIALES<br><em>EN TANDIL.</em></h1>
-      <p class="hero-disciplines">MUAY THAI <b>·</b> MMA <b>·</b> PAOS <b>·</b> PERSONALIZADO</p>
+      <p class="hero-disciplines">MUAY THAI <b>·</b> MMA <b>·</b> BAGS &amp; PADS <b>·</b> PERSONALIZADO</p>
       <p class="hero-lede">Cuatro propuestas de entrenamiento en una misma comunidad. Encontrá la que mejor se adapta a vos.</p>
       <div class="hero-actions">
         <a class="button button-primary" href="#disciplinas">EXPLORAR DISCIPLINAS <span aria-hidden="true">↘</span></a>
@@ -35,6 +35,11 @@
           <article class="discipline-card" [style.--accent]="discipline.accent">
             <img class="discipline-photo" [src]="discipline.homeImage" [alt]="discipline.homeImageAlt" [attr.loading]="index < 2 ? 'eager' : 'lazy'" [attr.fetchpriority]="index === 0 ? 'high' : 'auto'" />
             <div class="card-overlay" aria-hidden="true"></div>
+            @if (discipline.slug === 'muay-thai') {
+              <img class="discipline-logo discipline-logo-thai" src="assets/imagenes/logo7.jpeg" alt="Logo Thai Kombat" />
+            } @else if (discipline.slug === 'prometeo-mma') {
+              <img class="discipline-logo discipline-logo-prometeo" src="assets/imagenes/logo1.jpeg" alt="Logo Prometeo MMA" />
+            }
             <div class="card-topline"><span>{{ (index + 1).toString().padStart(2, '0') }} <i>/</i> {{ disciplines.length.toString().padStart(2, '0') }}</span><span class="card-tag">FOTO ILUSTRATIVA</span></div>
             <div class="card-copy">
               <span class="card-discipline">{{ discipline.name }}</span>
@@ -47,7 +52,7 @@
           </article>
         }
       </div>
-      <p class="brand-note">Los logotipos oficiales se incorporarán cuando estén disponibles en formato original.</p>
+      <p class="brand-note">Logotipos de Thai Kombat y Prometeo MMA incorporados como referencia visual.</p>
     </div>
   </section>
 
@@ -84,7 +89,7 @@
           <p class="schedule-empty">No hay clases cargadas para esa combinación.</p>
         }
       </div>
-      <p class="schedule-disclaimer">Los horarios de MMA son orientativos y deben confirmarse con Miguel. Las sesiones de paos y los entrenamientos personalizados se coordinan con él, sin un horario fijo publicado.</p>
+      <p class="schedule-disclaimer">Los horarios de MMA son orientativos y deben confirmarse con Miguel. Los horarios personalizados se definen con la persona interesada.</p>
     </div>
   </section>
 
@@ -106,7 +111,7 @@
     <div class="page-container">
       <div class="contact-heading"><p class="eyebrow"><span></span> ¿POR DÓNDE EMPEZAMOS?</p><h2 id="contact-title">CONSULTÁ POR <em>TU DISCIPLINA.</em></h2></div>
       <div class="contact-grid">
-        <article class="contact-card"><div><span class="contact-kicker">MUAY THAI · MMA · PAOS · PERSONALIZADO</span><h3>Miguel Badone</h3><p>Consultá por clases, paos, sesiones personalizadas y horarios.</p></div><a [href]="trainingContactUrl" target="_blank" rel="noopener noreferrer">WHATSAPP <span aria-hidden="true">↗</span></a></article>
+        <article class="contact-card"><div><span class="contact-kicker">MUAY THAI · MMA · BAGS &amp; PADS · PERSONALIZADO</span><h3>Miguel Badone</h3><p>Consultá por clases, BAGS &amp; PADS, sesiones personalizadas y horarios.</p></div><a [href]="trainingContactUrl" target="_blank" rel="noopener noreferrer">WHATSAPP <span aria-hidden="true">↗</span></a></article>
       </div>
     </div>
   </section>

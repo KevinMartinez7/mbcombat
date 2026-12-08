@@ -30,7 +30,7 @@ export const routes: Routes = [
   {
     path: 'disciplinas/:slug',
     title: 'Disciplinas | Miguel Badone Combat Team',
-    loadComponent: () => import('./features/discipline-placeholder/discipline-placeholder.page').then((m) => m.DisciplinePlaceholderPage),
+    loadComponent: () => import('./features/discipline-detail/discipline-detail.page').then((m) => m.DisciplineDetailPage),
   },
   { path: '**', redirectTo: '' },
 ];

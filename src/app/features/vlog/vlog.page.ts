@@ -46,7 +46,7 @@ const FILTERS: readonly { readonly value: VlogFilter; readonly label: string }[]
 const SOCIALS: readonly DisciplineSocial[] = [
   { name: 'Thai Kombat', discipline: 'MUAY THAI', description: 'Técnica, paos y la identidad del Muay Thai en Tandil.', accent: '#e51c2d', image: 'assets/home-muay-thai.webp', url: 'https://www.instagram.com/thaikombatargentina/', action: 'VER INSTAGRAM' },
   { name: 'Prometeo MMA', discipline: 'MMA', description: 'Entrenamiento mixto, preparación y competencia.', accent: '#f28c28', image: 'assets/home-mma.webp', url: 'https://www.instagram.com/prometeommateam/', action: 'VER INSTAGRAM' },
-  { name: 'Paos', discipline: 'STRIKING', description: 'Sesiones de paos y trabajo personalizado para mejorar tu golpeo.', accent: '#e87945', image: 'assets/home-striking.webp', action: 'CONSULTAR REDES' },
+  { name: 'BAGS & PADS', discipline: 'STRIKING', description: 'Sesiones de striking con paos para mejorar tu golpeo.', accent: '#e87945', image: 'assets/home-striking.webp', action: 'CONSULTAR REDES' },
 ];
 
 @Component({

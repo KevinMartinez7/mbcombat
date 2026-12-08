@@ -1,0 +1,103 @@
+@if (discipline(); as item) {
+  @if (content(); as page) {
+    <header class="site-header" id="inicio">
+      <div class="container header-inner">
+        <a class="miguel-logo" routerLink="/" aria-label="Volver al inicio de Miguel Badone Combat Team">
+          <img src="assets/imagenes/logo4.jpeg" alt="Miguel Badone Combat Team" />
+        </a>
+        <span class="head-divider" aria-hidden="true"></span>
+        <span class="header-context">{{ item.name }} <b>/</b> {{ item.academy }}</span>
+        <a class="button button-red button-small" [href]="contactUrl()" target="_blank" rel="noopener noreferrer">QUIERO ENTRENAR <span>↗</span></a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-noise" aria-hidden="true"></div>
+        <div class="hero-diagonal hero-diagonal-one" aria-hidden="true"></div>
+        <div class="hero-diagonal hero-diagonal-two" aria-hidden="true"></div>
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <div class="eyebrow"><span></span> MIGUEL BADONE <em>/</em> {{ item.academy }}</div>
+            <p class="hero-kicker">{{ page.heroKicker }}</p>
+            <h1 id="hero-title">{{ page.heroLineOne }} <span>{{ page.heroAccentOne }}</span><br>{{ page.heroLineTwo }} <span>{{ page.heroAccentTwo }}</span></h1>
+            <p class="hero-description">{{ page.heroDescription }}</p>
+            <div class="hero-buttons">
+              <a class="button button-red" [href]="contactUrl()" target="_blank" rel="noopener noreferrer">CONSULTAR POR WHATSAPP <span>↗</span></a>
+              <a class="button button-outline" href="#horarios" (click)="scrollToSchedule($event)">VER HORARIOS <span>↓</span></a>
+            </div>
+            <div class="hero-tagline"><span class="tagline-icon">✦</span><span>{{ page.heroTagline }}</span></div>
+          </div>
+          <div class="hero-art" [attr.aria-label]="page.imageAlt">
+            <div class="hero-photo" [style.background-image]="'url(' + item.homeImage + ')'" role="img" [attr.aria-label]="item.homeImageAlt"></div>
+            <div class="hero-photo-gradient"></div>
+            <span class="vertical-type">{{ page.heroVertical }}</span>
+            <div class="hero-logo-sticker"><img [src]="page.logo" [alt]="page.logoAlt" /></div>
+            <div class="hero-art-label"><span class="dot"></span> {{ item.academy }} <b>/</b> {{ page.artLabel }}</div>
+          </div>
+        </div>
+        <div class="hero-bottom"><div class="container hero-bottom-inner"><span>01 / {{ page.shortSectionName }}</span><span>{{ item.name }} · {{ item.academy }} · TANDIL</span><a href="#disciplina">EXPLORAR ↓</a></div></div>
+      </section>
+
+      <div class="stat-bar"><div class="container stat-inner">
+        @for (stat of page.stats; track stat.value) {
+          <div class="stat"><strong>{{ stat.value }}</strong><span>{{ stat.label }}<br><small>{{ stat.detail }}</small></span></div>
+        }
+      </div></div>
+
+      <section class="section intro-section" id="disciplina">
+        <div class="container intro-layout">
+          <div class="section-copy">
+            <p class="eyebrow"><span></span> 01 / {{ page.introKicker }}</p>
+            <h2>{{ page.introLineOne }}<br>{{ page.introLineTwo }} <em>{{ page.introAccent }}</em></h2>
+            @for (paragraph of page.introParagraphs; track paragraph) { <p>{{ paragraph }}</p> }
+            @if (item.instagramUrl) {
+              <a class="text-link" [href]="item.instagramUrl" target="_blank" rel="noopener noreferrer">CONOCÉ {{ item.academy | uppercase }} EN INSTAGRAM <span>↗</span></a>
+            }
+          </div>
+          <div class="intro-features">
+            @for (feature of page.features; track feature.title; let i = $index) {
+              <article class="feature"><b>{{ (i + 1).toString().padStart(2, '0') }}</b><div><h3>{{ feature.title }}</h3><p>{{ feature.description }}</p></div><span>↗</span></article>
+            }
+          </div>
+        </div>
+      </section>
+
+      <section class="section schedule-section" id="horarios">
+        <div class="container">
+          <div class="section-heading-row"><div><p class="eyebrow"><span></span> 02 / PLANIFICÁ TU ENTRENAMIENTO</p><h2>HORARIOS <em>DE CLASES.</em></h2></div><div class="schedule-badge"><span class="live-dot"></span> {{ page.scheduleStatus }}</div></div>
+          <p class="schedule-subtitle">{{ item.scheduleNote || page.scheduleDescription }}</p>
+          @if (item.schedule.length) {
+            <div class="schedule-grid">
+              @for (slot of item.schedule; track slot.id; let i = $index) {
+                <article class="time-card" [class.time-card-featured]="$last && item.slug === 'paos'">
+                  <span class="time-card-index">{{ (i + 1).toString().padStart(2, '0') }} / {{ slot.label }}</span>
+                  <strong>{{ slot.start }}</strong>@if (slot.end) { <span class="time-dash">—</span><strong>{{ slot.end }}</strong> }
+                  <div class="time-card-bottom"><b>{{ slot.daysLabel }}</b><span>{{ slot.duration || 'HORARIO' }}</span></div>
+                </article>
+              }
+            </div>
+          } @else {
+            <div class="custom-schedule-note"><span class="live-dot"></span><div><strong>HORARIO A COORDINAR</strong><p>{{ page.scheduleEmpty }}</p></div></div>
+          }
+          <div class="schedule-bottom"><p>¿TENÉS DUDAS SOBRE HORARIOS, CUPOS O VALORES?</p><a [href]="contactUrl()" target="_blank" rel="noopener noreferrer">CONSULTALE A MIGUEL ↗</a></div>
+        </div>
+      </section>
+
+      <section class="section trainer-section" id="equipo">
+        <div class="container trainer-layout">
+          <div class="trainer-image"><img [src]="item.homeImage" [alt]="item.homeImageAlt" loading="lazy" /><div class="trainer-overlay">{{ item.academy }}<br><strong>{{ page.teamImageLabel }}</strong></div></div>
+          <div class="trainer-copy"><p class="eyebrow"><span></span> 03 / {{ page.teamKicker }}</p><h2>{{ page.teamTitleOne }}<br><em>{{ page.teamTitleTwo }}</em></h2><div class="trainer-rule"></div><p>{{ page.teamDescription }}</p><div class="trainer-links"><a class="button button-red" [href]="contactUrl()" target="_blank" rel="noopener noreferrer">HABLAR CON MIGUEL <span>↗</span></a>@if (item.instagramUrl) { <a class="button button-outline" [href]="item.instagramUrl" target="_blank" rel="noopener noreferrer">INSTAGRAM <span>↗</span></a> }</div></div>
+        </div>
+      </section>
+
+      <section class="location-section" id="ubicacion"><div class="container location-layout"><div><p class="eyebrow"><span></span> 04 / DÓNDE ENTRENAMOS</p><h2>NOS VEMOS<br><em>EN EL EQUIPO.</em></h2><p>Paraguay 491, B7000 Tandil<br>Provincia de Buenos Aires, Argentina</p><a class="button button-outline" href="https://www.google.com/maps/search/?api=1&query=Paraguay+491%2C+Tandil%2C+Buenos+Aires%2C+Argentina" target="_blank" rel="noopener noreferrer">CÓMO LLEGAR <span>↗</span></a></div><div class="location-art"><span class="pin">⌖</span><span>PARAGUAY 491<br><strong>TANDIL · BUENOS AIRES</strong></span></div></div></section>
+
+      <section class="closing-cta"><div class="container closing-inner"><div><p class="eyebrow">{{ item.academy }} / MIGUEL BADONE COMBAT TEAM</p><h2>EL PRÓXIMO PASO<br><em>EMPIEZA ACÁ.</em></h2></div><a class="button button-light" [href]="contactUrl()" target="_blank" rel="noopener noreferrer">ESCRIBIR POR WHATSAPP ↗</a></div></section>
+    </main>
+
+    <footer class="site-footer"><div class="container footer-inner"><a class="miguel-logo" routerLink="/" aria-label="Volver al inicio de Miguel Badone Combat Team"><img src="assets/imagenes/logo4.jpeg" alt="Miguel Badone Combat Team" /></a><p>{{ item.name }} · {{ item.academy }} · Tandil</p><div><a routerLink="/">VOLVER AL EQUIPO ↗</a>@if (item.instagramUrl) { <a [href]="item.instagramUrl" target="_blank" rel="noopener noreferrer">INSTAGRAM {{ item.academy | uppercase }} ↗</a> }</div></div></footer>
+  }
+} @else {
+  <main class="placeholder-shell"><div class="placeholder-content"><p class="placeholder-kicker">MIGUEL BADONE COMBAT TEAM</p><h1>DISCIPLINA<br>NO ENCONTRADA.</h1><a class="placeholder-back" routerLink="/">VOLVER AL INICIO ←</a></div></main>
+}

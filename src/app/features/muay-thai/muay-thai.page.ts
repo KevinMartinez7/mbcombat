@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { Meta } from '@angular/platform-browser';
 import { inject } from '@angular/core';
 import { MUAY_THAI } from '../../core/disciplines.data';
@@ -13,8 +13,6 @@ import { whatsappUrl } from '../../core/contact.util';
 export class MuayThaiPage {
   readonly discipline = MUAY_THAI;
   readonly contactUrl = whatsappUrl(this.discipline.contact, this.discipline.name);
-  readonly menuOpen = signal(false);
-
   private readonly meta = inject(Meta);
 
   constructor() {
@@ -24,12 +22,9 @@ export class MuayThaiPage {
     });
   }
 
-  toggleMenu(): void { this.menuOpen.update((open) => !open); }
-  closeMenu(): void { this.menuOpen.set(false); }
-
-  scrollToSection(id: 'disciplina' | 'instructor', event: Event): void {
+  scrollToSchedule(event: Event): void {
     event.preventDefault();
-    this.closeMenu();
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.getElementById('horarios')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
+
 }

@@ -34,7 +34,7 @@ import { whatsappUrl } from '../core/contact.util';
         </div>
         <div class="footer-column"><h2>CONTACTO</h2>
           <a [href]="miguelUrl" target="_blank" rel="noopener noreferrer">Miguel · +54 9 2494 38-1035 <span>↗</span></a>
-          <p>Muay Thai, MMA, paos y entrenamiento personalizado</p>
+          <p>Muay Thai, MMA, BAGS &amp; PADS y entrenamiento personalizado</p>
         </div>
         <div class="footer-column footer-socials"><h2>SEGUÍ A LAS ACADEMIAS</h2>
           @for (discipline of disciplines; track discipline.slug) {
@@ -50,5 +50,5 @@ import { whatsappUrl } from '../core/contact.util';
 export class SiteFooterComponent {
   readonly disciplines = DISCIPLINES;
   readonly year = new Date().getFullYear();
-  readonly miguelUrl = whatsappUrl(MIGUEL_BADONE, 'Muay Thai, MMA, entrenamiento con paos y entrenamiento personalizado');
+  readonly miguelUrl = whatsappUrl(MIGUEL_BADONE, 'Muay Thai, MMA, BAGS & PADS y entrenamiento personalizado');
 }

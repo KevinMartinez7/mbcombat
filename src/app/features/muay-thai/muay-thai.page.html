@@ -6,13 +6,7 @@
       </a>
       <span class="head-divider" aria-hidden="true"></span>
       <span class="header-context">MUAY THAI <b>/</b> THAI KOMBAT</span>
-      <button class="mobile-menu-button" aria-controls="header-nav" [attr.aria-expanded]="menuOpen()" (click)="toggleMenu()" aria-label="Abrir navegación">☰</button>
-      <nav id="header-nav" class="header-nav" [class.is-open]="menuOpen()" (click)="closeMenu()" aria-label="Navegación principal">
-        <a href="#disciplina" (click)="scrollToSection('disciplina', $event)">La disciplina</a>
-        <a routerLink="/articulos" (click)="closeMenu()">Artículos</a>
-        <a href="#instructor" (click)="scrollToSection('instructor', $event)">Instructor</a>
-        <a class="button button-red button-small" [href]="contactUrl" target="_blank" rel="noopener noreferrer">QUIERO ENTRENAR <span>↗</span></a>
-      </nav>
+      <a class="button button-red button-small" [href]="contactUrl" target="_blank" rel="noopener noreferrer">QUIERO ENTRENAR <span>↗</span></a>
     </div>
   </header>
 
@@ -23,13 +17,13 @@
       <div class="hero-diagonal hero-diagonal-two" aria-hidden="true"></div>
       <div class="container hero-inner">
         <div class="hero-copy">
-          <div class="eyebrow"><span></span> MIGUEL BADONE COMBAT TEAM <em> / </em> THAI KOMBAT</div>
-          <p class="hero-kicker">MUAY THAI · ENTRENAMIENTO EN TANDIL</p>
-          <h1 id="hero-title">LA FUERZA SE <span>ENTRENA.</span><br>LA DISCIPLINA SE <span>VIVE.</span></h1>
+          <div class="eyebrow"><span></span> MIGUEL BADONE <em> / </em> THAI KOMBAT</div>
+          <p class="hero-kicker"></p>
+          <h1 id="hero-title">LA FUERZA SE <span>ENTRENA</span><br>LA DISCIPLINA SE <span>VIVE</span></h1>
           <p class="hero-description">Técnica, constancia y entrenamiento. Sumate a Thai Kombat, el equipo de Muay Thai de Miguel Badone.</p>
           <div class="hero-buttons">
             <a class="button button-red" [href]="contactUrl" target="_blank" rel="noopener noreferrer">CONSULTAR POR WHATSAPP <span>↗</span></a>
-            <a class="button button-outline" href="#horarios">VER HORARIOS <span>↓</span></a>
+            <a class="button button-outline" href="#horarios" (click)="scrollToSchedule($event)">VER HORARIOS <span>↓</span></a>
           </div>
           <div class="hero-tagline"><span class="tagline-icon">✦</span><span>EL PRIMER PASO ES PRESENTARTE.</span></div>
         </div>

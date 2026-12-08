@@ -49,13 +49,13 @@ export class HomePage {
   readonly selectedDiscipline = signal('all');
   readonly selectedDay = signal<DayFilter>('all');
   readonly scheduleGroups = computed(() => this.buildScheduleGroups());
-  readonly trainingContactUrl = whatsappUrl(MIGUEL_BADONE, 'Muay Thai, MMA, entrenamiento con paos y entrenamiento personalizado');
+  readonly trainingContactUrl = whatsappUrl(MIGUEL_BADONE, 'Muay Thai, MMA, BAGS & PADS y entrenamiento personalizado');
   private readonly meta = inject(Meta);
 
   constructor() {
     this.meta.updateTag({
       name: 'description',
-      content: 'Conocé las disciplinas de Miguel Badone: Muay Thai, MMA, paos y entrenamiento personalizado en Paraguay 491. Consultá por WhatsApp.',
+      content: 'Conocé las disciplinas de Miguel Badone: Muay Thai, MMA, BAGS & PADS y entrenamiento personalizado en Paraguay 491. Consultá por WhatsApp.',
     });
   }
 
@@ -90,7 +90,9 @@ export class HomePage {
       const effectiveFrom = group.entries.find((entry) => entry.validity === 'effective-from')?.effectiveFrom;
       const status = effectiveFrom
         ? `Desde ${new Intl.DateTimeFormat('es-AR', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${effectiveFrom}T00:00:00Z`))}`
-        : 'Orientativo · confirmar vigencia';
+        : group.entries.every((entry) => entry.validity === 'confirmed')
+          ? 'Horario confirmado'
+          : 'Orientativo · confirmar vigencia';
       return {
         id,
         name: group.category,
