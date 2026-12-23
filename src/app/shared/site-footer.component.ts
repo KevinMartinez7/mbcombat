@@ -16,29 +16,29 @@ import { whatsappUrl } from '../core/contact.util';
             <img src="assets/imagenes/logo4.jpeg" alt="Miguel Badone Combat Team" />
           </a>
           <p>Una casa para entrenar y aprender deportes de combate.</p>
-          <a class="footer-external" href="https://www.instagram.com/legionteamtandil/" target="_blank" rel="noopener noreferrer">Instagram del equipo ↗</a>
+          <a class="footer-external" href="https://www.instagram.com/legionteamtandil/" target="_blank" rel="noopener noreferrer">Instagram del equipo</a>
         </div>
         <div class="footer-column"><h2>DISCIPLINAS</h2>
           @for (discipline of disciplines; track discipline.slug) {
-            <a [routerLink]="['/disciplinas', discipline.slug]">{{ discipline.academy }} <span>↗</span></a>
+            <a [routerLink]="['/disciplinas', discipline.slug]">{{ discipline.academy }}</a>
           }
         </div>
         <div class="footer-column"><h2>COMUNIDAD</h2>
-          <a routerLink="/eventos">Eventos <span>↗</span></a>
-          <a routerLink="/vlog">Vlog <span>↗</span></a>
-          <a routerLink="/articulos">Equipamiento <span>↗</span></a>
+          <a routerLink="/eventos">Eventos</a>
+          <a routerLink="/vlog">Vlog</a>
+          <a routerLink="/articulos">Equipamiento</a>
         </div>
         <div class="footer-column"><h2>ENCONTRANOS</h2>
           <p>Paraguay 491<br>Tandil, Buenos Aires<br>Argentina</p>
-          <a class="footer-external" href="https://www.google.com/maps/search/?api=1&query=Paraguay+491%2C+Tandil%2C+Buenos+Aires%2C+Argentina" target="_blank" rel="noopener noreferrer">Cómo llegar ↗</a>
+          <a class="footer-external" href="https://www.google.com/maps/search/?api=1&query=Paraguay+491%2C+Tandil%2C+Buenos+Aires%2C+Argentina" target="_blank" rel="noopener noreferrer">Cómo llegar</a>
         </div>
         <div class="footer-column"><h2>CONTACTO</h2>
-          <a [href]="miguelUrl" target="_blank" rel="noopener noreferrer">Miguel · +54 9 2494 38-1035 <span>↗</span></a>
+          <a [href]="miguelUrl" target="_blank" rel="noopener noreferrer">Miguel · +54 9 2494 38-1035</a>
           <p>Muay Thai, MMA, BAGS &amp; PADS y entrenamiento personalizado</p>
         </div>
         <div class="footer-column footer-socials"><h2>SEGUÍ A LAS ACADEMIAS</h2>
           @for (discipline of disciplines; track discipline.slug) {
-            @if (discipline.instagramUrl) { <a [href]="discipline.instagramUrl" target="_blank" rel="noopener noreferrer">{{ discipline.academy }} <span>↗</span></a> }
+            @if (discipline.instagramUrl) { <a [href]="discipline.instagramUrl" target="_blank" rel="noopener noreferrer">{{ discipline.academy }}</a> }
           }
         </div>
       </div>

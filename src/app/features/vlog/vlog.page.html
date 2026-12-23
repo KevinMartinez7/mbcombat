@@ -1,6 +1,6 @@
 <app-site-header />
 
-<main class="vlog-page">
+<main class="vlog-page" appScrollReveal>
   <section class="vlog-intro" aria-labelledby="vlog-title">
     <div class="page-container vlog-intro-inner">
       <div>
@@ -50,6 +50,23 @@
       }
     </div>
 
+    <section class="vlog-reels" aria-labelledby="vlog-reels-title">
+      <div class="vlog-reels-heading">
+        <div><p class="vlog-eyebrow"><span></span> CONTENIDO DE LAS DISCIPLINAS</p><h2 id="vlog-reels-title">REELS DE <em>THAI Y MMA.</em></h2></div>
+        <p>Entrenamientos y momentos del equipo, publicados en Instagram.</p>
+      </div>
+      <div class="vlog-reels-grid">
+        @for (reel of instagramReels; track reel.id; let i = $index) {
+          <article class="vlog-reel-card">
+            <div class="vlog-reel-card-heading"><span>{{ (i + 1).toString().padStart(2, '0') }}</span><b>REEL · INSTAGRAM</b><i aria-hidden="true"></i></div>
+            <blockquote class="instagram-media" [attr.data-instgrm-permalink]="reel.url" data-instgrm-version="14" aria-label="Reel de Instagram">
+              <a [href]="reel.url" target="_blank" rel="noopener noreferrer">Ver reel en Instagram</a>
+            </blockquote>
+          </article>
+        }
+      </div>
+    </section>
+
     <section class="vlog-socials" aria-labelledby="vlog-socials-title">
       <div class="vlog-socials-heading"><p class="vlog-eyebrow"><span></span> SEGUÍ CADA CAMINO</p><h2 id="vlog-socials-title">REDES DE <em>CADA DISCIPLINA.</em></h2><p>El Vlog muestra el camino completo. En las redes de cada disciplina encontrás el día a día, las novedades y las próximas clases.</p></div>
       <div class="vlog-social-grid">
@@ -57,7 +74,7 @@
           <article class="vlog-social-card" [style.--social-accent]="social.accent">
             <img [src]="social.image" [alt]="'Imagen ilustrativa de ' + social.name" loading="lazy" />
             <div class="vlog-social-shade" aria-hidden="true"></div>
-            <div class="vlog-social-copy"><small>{{ social.discipline }}</small><h3>{{ social.name }}</h3><p>{{ social.description }}</p>@if (social.url) { <a [href]="social.url" target="_blank" rel="noopener noreferrer">{{ social.action }} <span aria-hidden="true">↗</span></a> } @else { <span class="social-pending">{{ social.action }}</span> }</div>
+            <div class="vlog-social-copy"><small>{{ social.discipline }}</small><h3>{{ social.name }}</h3><p>{{ social.description }}</p>@if (social.url) { <a [href]="social.url" target="_blank" rel="noopener noreferrer">{{ social.action }}</a> } @else { <span class="social-pending">{{ social.action }}</span> }</div>
           </article>
         }
       </div>

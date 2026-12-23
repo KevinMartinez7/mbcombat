@@ -38,7 +38,7 @@ import { DISCIPLINES } from '../core/disciplines.data';
           <a routerLink="/eventos" (click)="closeMenu()">Eventos</a>
           <a routerLink="/vlog" (click)="closeMenu()">Vlog</a>
           <a routerLink="/" fragment="ubicacion" (click)="closeMenu()">Ubicación</a>
-          <a class="header-cta" routerLink="/" fragment="disciplinas" (click)="closeMenu()">EMPEZÁ A ENTRENAR <span aria-hidden="true">↗</span></a>
+          <a class="header-cta" routerLink="/" fragment="disciplinas" (click)="closeMenu()">EMPEZÁ A ENTRENAR</a>
         </nav>
       </div>
     </header>

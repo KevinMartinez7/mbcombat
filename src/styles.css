@@ -16,3 +16,4 @@
 .product-inguinal{background-image:url('/assets/producto-inguinal.png') !important;background-size:cover !important;background-position:center !important}.product-guantes-mma{background-image:url('/assets/producto-guantes-mma.png') !important;background-size:cover !important;background-position:center !important}
 /* The Muay Thai header keeps its contact action aligned after its section menu was removed. */
 .site-header .header-inner > .button{margin-left:auto}
+.site-scroll-reveal{opacity:0;transform:translateY(22px);transition:opacity .68s ease,transform .68s cubic-bezier(.2,.65,.25,1);transition-delay:calc(var(--site-reveal-order,0)*70ms);will-change:opacity,transform}.site-scroll-reveal.is-revealed{opacity:1;transform:translateY(0);will-change:auto}@media(prefers-reduced-motion:reduce){.site-scroll-reveal{opacity:1!important;transform:none!important;transition:none!important}}

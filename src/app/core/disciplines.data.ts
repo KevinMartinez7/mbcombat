@@ -12,11 +12,11 @@ export const TRAINING_SCHEDULE: readonly TrainingScheduleEntry[] = [
   { id: 'morning', disciplineSlug: 'muay-thai', label: 'MAÑANA', days: ['mon', 'tue', 'wed', 'thu', 'fri'], start: '09:00', end: '10:30', validity: 'effective-from', effectiveFrom: MUAY_THAI_SCHEDULE_FROM },
   { id: 'midday', disciplineSlug: 'muay-thai', label: 'MEDIODÍA', days: ['mon', 'tue', 'wed', 'thu', 'fri'], start: '13:00', end: '14:30', validity: 'effective-from', effectiveFrom: MUAY_THAI_SCHEDULE_FROM },
   { id: 'evening', disciplineSlug: 'muay-thai', label: 'TARDE - NOCHE', days: ['mon', 'tue', 'wed', 'thu', 'fri'], start: '19:15', end: '20:15', validity: 'effective-from', effectiveFrom: MUAY_THAI_SCHEDULE_FROM },
-  { id: 'mma-morning', disciplineSlug: 'prometeo-mma', days: ['mon', 'wed', 'fri'], start: '10:00', validity: 'reference' },
-  { id: 'mma-afternoon', disciplineSlug: 'prometeo-mma', days: ['tue', 'thu', 'fri'], start: '14:30', validity: 'reference' },
-  { id: 'mma-evening', disciplineSlug: 'prometeo-mma', days: ['tue', 'thu', 'fri'], start: '18:15', validity: 'reference' },
-  { id: 'bags-pads-morning', disciplineSlug: 'paos', days: ['tue', 'thu'], start: '08:00', end: '09:00', validity: 'confirmed' },
-  { id: 'bags-pads-evening', disciplineSlug: 'paos', days: ['mon', 'wed', 'fri'], start: '21:15', end: '22:15', validity: 'confirmed' },
+  { id: 'mma-morning', disciplineSlug: 'prometeo-mma', label: 'MAÑANA', days: ['mon', 'wed', 'fri'], start: '10:00', validity: 'reference' },
+  { id: 'mma-afternoon', disciplineSlug: 'prometeo-mma', label: 'TARDE', days: ['tue', 'thu', 'fri'], start: '14:30', validity: 'reference' },
+  { id: 'mma-evening', disciplineSlug: 'prometeo-mma', label: 'NOCHE', days: ['tue', 'thu', 'fri'], start: '18:15', validity: 'reference' },
+  { id: 'bags-pads-morning', disciplineSlug: 'paos', label: 'MAÑANA', days: ['tue', 'thu'], start: '08:00', end: '09:00', validity: 'confirmed' },
+  { id: 'bags-pads-evening', disciplineSlug: 'paos', label: 'NOCHE', days: ['mon', 'wed', 'fri'], start: '21:15', end: '22:15', validity: 'confirmed' },
 ];
 
 function formatDays(days: readonly WeekdayKey[]): string {

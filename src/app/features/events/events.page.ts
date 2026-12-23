@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { SiteFooterComponent } from '../../shared/site-footer.component';
 import { SiteHeaderComponent } from '../../shared/site-header.component';
+import { ScrollRevealDirective } from '../../shared/scroll-reveal.directive';
 import { MIGUEL_BADONE } from '../../core/disciplines.data';
 import { whatsappUrl } from '../../core/contact.util';
 
@@ -67,7 +68,7 @@ const EVENTS: readonly EventView[] = [
 @Component({
   selector: 'app-events-page',
   standalone: true,
-  imports: [SiteHeaderComponent, SiteFooterComponent],
+  imports: [SiteHeaderComponent, SiteFooterComponent, ScrollRevealDirective],
   templateUrl: './events.page.html',
   styleUrl: './events.page.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

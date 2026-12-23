@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { MIGUEL_BADONE } from '../../core/disciplines.data';
 import { SiteFooterComponent } from '../../shared/site-footer.component';
 import { SiteHeaderComponent } from '../../shared/site-header.component';
+import { ScrollRevealDirective } from '../../shared/scroll-reveal.directive';
 
 interface ArticleItem {
   readonly name: string;
@@ -20,10 +21,10 @@ interface ArticleVariant {
 @Component({
   selector: 'app-articles-page',
   standalone: true,
-  imports: [SiteHeaderComponent, SiteFooterComponent],
+  imports: [SiteHeaderComponent, SiteFooterComponent, ScrollRevealDirective],
   template: `
     <app-site-header />
-    <main class="articles-page">
+    <main class="articles-page" appScrollReveal>
       <section class="articles-hero" aria-labelledby="articles-title">
         <div class="page-container articles-hero-inner">
           <p class="eyebrow"><span></span> EQUIPAMIENTO DE COMBATE</p>
@@ -59,12 +60,12 @@ interface ArticleVariant {
                   } @else {
                     <span class="one-size">Sin talle · consultar disponibilidad</span>
                   }
-                  <div class="product-card-footer"><span class="product-price">Precio a confirmar</span><a class="product-button" [class.product-button-muted]="article.sizes && !selectedSizes()[article.name]" [attr.href]="article.sizes && !selectedSizes()[article.name] ? null : whatsappUrl(article.name, variant.name, selectedSizes()[article.name])" [attr.aria-disabled]="article.sizes && !selectedSizes()[article.name]" target="_blank" rel="noopener noreferrer">{{ article.sizes && !selectedSizes()[article.name] ? 'ELEGIR TALLE' : 'CONSULTAR' }} <span aria-hidden="true">↗</span></a></div>
+                  <div class="product-card-footer"><span class="product-price">Precio a confirmar</span><a class="product-button" [class.product-button-muted]="article.sizes && !selectedSizes()[article.name]" [attr.href]="article.sizes && !selectedSizes()[article.name] ? null : whatsappUrl(article.name, variant.name, selectedSizes()[article.name])" [attr.aria-disabled]="article.sizes && !selectedSizes()[article.name]" target="_blank" rel="noopener noreferrer">{{ article.sizes && !selectedSizes()[article.name] ? 'ELEGIR TALLE' : 'CONSULTAR' }}</a></div>
                 </div>
               </article>
             }
           </div>
-          <div class="articles-contact"><div><span class="eyebrow"><span></span> ¿NO ENCONTRÁS LO QUE BUSCÁS?</span><h2>CONSULTÁ <em>DISPONIBILIDAD.</em></h2></div><a class="button button-primary" [href]="generalContactUrl" target="_blank" rel="noopener noreferrer">HABLAR POR WHATSAPP <span aria-hidden="true">↗</span></a></div>
+          <div class="articles-contact"><div><span class="eyebrow"><span></span> ¿NO ENCONTRÁS LO QUE BUSCÁS?</span><h2>CONSULTÁ <em>DISPONIBILIDAD.</em></h2></div><a class="button button-primary" [href]="generalContactUrl" target="_blank" rel="noopener noreferrer">HABLAR POR WHATSAPP</a></div>
         </div>
       </section>
     </main>

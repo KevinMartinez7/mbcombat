@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, computed, ElementRef, inject, OnDestroy, signal } from '@angular/core';
 import { Meta } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import { SiteFooterComponent } from '../../shared/site-footer.component';
@@ -42,8 +42,22 @@ const DAY_FILTERS: readonly { readonly value: DayFilter; readonly label: string 
   styleUrl: './home.page.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class HomePage {
+export class HomePage implements AfterViewInit, OnDestroy {
   readonly disciplines = DISCIPLINES;
+  readonly muayThaiCardImage = 'assets/imagenes-propias/editadas/thai/DSC01243-grade-v1.jpg';
+  readonly muayThaiCardImageAlt = 'Practicante de Muay Thai lanza una patada durante el entrenamiento';
+  readonly paosCardImage = 'assets/imagenes-propias/editadas/thai/BAGS-PADS-WhatsApp-18d29-54-grade-v1.jpg';
+  readonly paosCardImageAlt = 'Entrenamiento de Muay Thai con guantes y paos';
+  readonly mmaCardImage = 'assets/imagenes-propias/editadas/MMA/DSC01281-grade-v1.jpg';
+  readonly mmaCardImageAlt = 'Dos peleadores entrenan grappling en el suelo';
+  readonly oneToOneCardImage = 'assets/imagenes-propias/editadas/thai/PERSONALIZADO-WhatsApp-18.29.5hjkhj3-grade-v1.jpg';
+  readonly oneToOneCardImageAlt = 'Entrenamiento individual de Muay Thai con trabajo de patada y paos';
+  readonly heroImages = [
+    { id: 'thai-action', src: 'assets/imagenes-propias/editadas/thai/DSC01255-grade-v1.jpg', objectPosition: '55% center' },
+    { id: 'mma-grappling-standup', src: 'assets/imagenes-propias/editadas/MMA/DSC01313-grade-v1.jpg', objectPosition: '50% center' },
+    { id: 'paos-action', src: 'assets/imagenes-propias/editadas/thai/DSC01244-grade-v1.jpg', objectPosition: '48% center' },
+    { id: 'mma-grappling-ground', src: 'assets/imagenes-propias/editadas/MMA/DSC01283-grade-v1.jpg', objectPosition: '50% center' },
+  ] as const;
   readonly scheduledDisciplines = DISCIPLINES.filter((discipline) => TRAINING_SCHEDULE.some((entry) => entry.disciplineSlug === discipline.slug));
   readonly days = DAY_FILTERS;
   readonly selectedDiscipline = signal('all');
@@ -51,12 +65,46 @@ export class HomePage {
   readonly scheduleGroups = computed(() => this.buildScheduleGroups());
   readonly trainingContactUrl = whatsappUrl(MIGUEL_BADONE, 'Muay Thai, MMA, BAGS & PADS y entrenamiento personalizado');
   private readonly meta = inject(Meta);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private revealObserver: IntersectionObserver | null = null;
+  private revealFrame: number | null = null;
 
   constructor() {
     this.meta.updateTag({
       name: 'description',
-      content: 'Conocé las disciplinas de Miguel Badone: Muay Thai, MMA, BAGS & PADS y entrenamiento personalizado en Paraguay 491. Consultá por WhatsApp.',
+      content: 'Conocé las disciplinas de Miguel Badone: Muay Thai, MMA, BAGS & PADS y entrenamiento personalizado en Paraguay 491. Consultá por WhatsApp',
     });
+  }
+
+  ngAfterViewInit(): void {
+    if (typeof window === 'undefined' || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const revealTargets = this.host.nativeElement.querySelectorAll<HTMLElement>(
+      '.hero-content > *, .disciplines-heading, .discipline-card, .schedule-header, .schedule-card, .location-layout > *, .contact-heading, .contact-card, app-site-footer',
+    );
+
+    revealTargets.forEach((element) => {
+      element.classList.add('scroll-reveal');
+    });
+
+    this.revealFrame = requestAnimationFrame(() => {
+      this.revealFrame = requestAnimationFrame(() => {
+        this.revealObserver = new IntersectionObserver((entries, observer) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            entry.target.classList.add('is-revealed');
+            observer.unobserve(entry.target);
+          }
+        }, { threshold: 0.08, rootMargin: '0px 0px -36px 0px' });
+
+        revealTargets.forEach((element) => this.revealObserver?.observe(element));
+      });
+    });
+  }
+
+  ngOnDestroy(): void {
+    if (this.revealFrame !== null) cancelAnimationFrame(this.revealFrame);
+    this.revealObserver?.disconnect();
   }
 
   setDisciplineFilter(event: Event): void {
