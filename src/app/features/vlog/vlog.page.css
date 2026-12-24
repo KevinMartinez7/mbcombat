@@ -13,3 +13,10 @@
 .vlog-reel-card .instagram-media{box-sizing:border-box;width:326px!important;max-width:100%!important;margin:0!important;border-radius:0!important}
 @media(max-width:900px){.vlog-reels-heading{align-items:start;flex-direction:column}.vlog-reels-grid{grid-template-columns:repeat(2,minmax(0,328px));gap:18px}}
 @media(max-width:620px){.vlog-reels{margin-top:72px;padding-top:55px}.vlog-reels-grid{grid-template-columns:minmax(0,328px);gap:16px}.vlog-reels-heading h2{font-size:clamp(42px,12vw,60px)}}
+
+.vlog-social-copy a,.vlog-join-link,.vlog-reel-card .instagram-media>a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 13px;border:1px solid #545862;border-bottom:2px solid var(--social-accent,#e51c2d);background:#17191f;color:#fff;text-decoration:none;transition:transform .18s,border-color .18s,background .18s}
+.vlog-social-copy a:hover,.vlog-join-link:hover,.vlog-reel-card .instagram-media>a:hover{transform:translateY(-2px);border-color:#888e98;background:#22252c;color:#fff}
+.vlog-social-copy a{border-color:color-mix(in srgb,var(--social-accent) 54%,#454952);border-bottom:2px solid var(--social-accent);font-size:10px;letter-spacing:.9px}
+.vlog-join-link{min-height:48px;padding-inline:18px;border-color:#f02a3d;background:linear-gradient(135deg,#e51c2d,#b9000f);font-size:11px;letter-spacing:.8px}
+.vlog-reel-card .instagram-media>a{min-height:42px;margin:12px!important;border-color:#e51c2d!important;border-bottom:2px solid #e51c2d!important;background:#17191f!important;color:#fff!important;font-size:11px!important;font-weight:900!important}
+@media(max-width:620px){.vlog-join-link{width:100%;justify-content:center}.vlog-social-copy a{min-height:44px}}

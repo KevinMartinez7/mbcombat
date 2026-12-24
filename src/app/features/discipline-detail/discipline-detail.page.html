@@ -74,7 +74,7 @@
             <h2>{{ page.introLineOne }}<br>{{ page.introLineTwo }} <em>{{ page.introAccent }}</em></h2>
             @for (paragraph of page.introParagraphs; track paragraph) { <p>{{ paragraph }}</p> }
             @if (item.instagramUrl) {
-              <a class="text-link" [href]="item.instagramUrl" target="_blank" rel="noopener noreferrer">CONOCÉ {{ item.academy | uppercase }} EN INSTAGRAM</a>
+              <a class="text-link instagram-cta" [href]="item.instagramUrl" target="_blank" rel="noopener noreferrer"><span>CONOCÉ {{ item.academy | uppercase }} EN INSTAGRAM</span><span class="instagram-cta-action">ABRIR PERFIL</span></a>
             }
           </div>
           <div class="intro-features">

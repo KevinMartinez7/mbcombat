@@ -40,3 +40,10 @@
   .hero-portrait::after{inset:55% 0 0;background:linear-gradient(0deg,#090a0db8,transparent)}
   .hero-photo-gradient{background:linear-gradient(90deg,#101116dc 0%,#10111670 48%,#10111612 100%),linear-gradient(0deg,#090a0d 0%,transparent 48%)}
 }
+
+.instagram-cta{display:inline-flex;align-items:center;justify-content:space-between;gap:18px;min-height:50px;margin-top:20px;padding:6px 8px 6px 14px;border:1px solid #424750;border-bottom:2px solid #e51c2d;background:linear-gradient(115deg,#171a20,#101216);color:#fff;text-decoration:none;transition:border-color .2s ease,background .2s ease,transform .2s ease}
+.instagram-cta:hover{transform:translateY(-2px);border-color:#737a85;border-bottom-color:#e51c2d;background:#1b1e24}
+.instagram-cta>span:first-child{font-size:10px;font-weight:900;letter-spacing:1px}
+.instagram-cta-action{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:0 11px;background:#e51c2d;color:#fff;font-size:8px;font-weight:900;letter-spacing:.8px;white-space:nowrap}
+@media(max-width:620px){.instagram-cta{width:100%;gap:10px;margin-top:17px;padding-left:11px}.instagram-cta>span:first-child{font-size:9px;letter-spacing:.55px}.instagram-cta-action{min-height:30px;padding-inline:8px;font-size:7px}}
+@media(prefers-reduced-motion:reduce){.instagram-cta{transition:none}}

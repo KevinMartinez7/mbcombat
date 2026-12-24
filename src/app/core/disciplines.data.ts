@@ -53,7 +53,7 @@ export const DISCIPLINES: readonly Discipline[] = [
   },
   {
     slug: 'prometeo-mma', name: 'MMA', academy: 'Prometeo MMA', accent: '#f28c28',
-    contact: MIGUEL_BADONE, instagramUrl: 'https://www.instagram.com/prometeommateam/', scheduleNote: 'Horarios orientativos; confirmá la vigencia con Miguel.', schedule: scheduleFor('prometeo-mma'),
+    contact: MIGUEL_BADONE, instagramUrl: 'https://www.instagram.com/prometeommateam/', scheduleNote: 'Consultá con Miguel los días y horarios disponibles.', schedule: scheduleFor('prometeo-mma'),
     homeImage: 'assets/home-mma.webp', homeImageAlt: 'Dos atletas practican grappling en una jaula de MMA, imagen ilustrativa',
   },
   {

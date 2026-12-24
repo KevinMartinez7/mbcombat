@@ -140,7 +140,7 @@ export class HomePage implements AfterViewInit, OnDestroy {
         ? `Desde ${new Intl.DateTimeFormat('es-AR', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${effectiveFrom}T00:00:00Z`))}`
         : group.entries.every((entry) => entry.validity === 'confirmed')
           ? 'Horario confirmado'
-          : 'Orientativo · confirmar vigencia';
+          : 'Consultar horarios';
       return {
         id,
         name: group.category,
