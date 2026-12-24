@@ -60,3 +60,8 @@
   .scroll-reveal { opacity: 1; transform: none; transition: none; }
   .instructor-card, .instructor-photo img { transition: none; }
 }
+
+@media(max-width:620px){
+  .hero-photo-thai{filter:brightness(.88) saturate(.84) contrast(1.04)}
+  .hero-photo-gradient{background:linear-gradient(90deg,#101116df 0%,#10111670 50%,#10111618 100%),linear-gradient(0deg,#090a0d 0%,transparent 48%)}
+}

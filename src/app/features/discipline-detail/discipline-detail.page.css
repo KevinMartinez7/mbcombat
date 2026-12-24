@@ -33,3 +33,10 @@
 @media(max-width:620px){.detail-brand-lockup{gap:0}.detail-brand-lockup img{width:32px;height:32px}.detail-brand-lockup>span{display:none}}
 @media(max-width:620px){.schedule-grid-with-instructors.schedule-grid-two-instructors{grid-template-columns:1fr}.detail-instructor-copy{padding:19px 20px}.detail-instructor-photo{aspect-ratio:1.2/1}}
 @media(prefers-reduced-motion:reduce){.detail-scroll-reveal{opacity:1;transform:none;transition:none}.detail-instructor-photo img{transition:none}}
+
+@media(max-width:620px){
+  .hero-art-mma,.hero-art-paos,.hero-art-personalizado{opacity:.78}
+  .hero-portrait img{filter:brightness(.84) saturate(.82) contrast(1.05)}
+  .hero-portrait::after{inset:55% 0 0;background:linear-gradient(0deg,#090a0db8,transparent)}
+  .hero-photo-gradient{background:linear-gradient(90deg,#101116dc 0%,#10111670 48%,#10111612 100%),linear-gradient(0deg,#090a0d 0%,transparent 48%)}
+}
